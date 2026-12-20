@@ -2,6 +2,16 @@
 
 > **Catatan:** folder `frontend/` adalah template React + Vite + TypeScript yang dipakai sebagai media belajar dan uji coba API. Fokus utama repo ini adalah **backend Spring Boot** yang dibangun dari awal.
 
+## Struktur Repository
+
+```
+BlogApp-SpringBoot/
+├── backend/           # project Spring Boot (pom.xml, src, mvnw, .mvn)
+├── frontend/          # template React + Vite (media belajar API)
+├── docker-compose.yml # PostgreSQL + Adminer
+└── README.md
+```
+
 ## Ringkasan Day 1
 
 Hari ini fokus membangun fondasi backend: setup project Spring Boot, model data blog (category, post, tag, user), koneksi ke PostgreSQL, repository JPA, service, mapper DTO, dan endpoint REST pertama.
@@ -14,7 +24,7 @@ Hari ini fokus membangun fondasi backend: setup project Spring Boot, model data 
 - PostgreSQL 19 (lewat Docker Compose, + Adminer)
 - Lombok (entity & boilerplate)
 - MapStruct 1.6.3 (mapping entity → DTO)
-- Maven wrapper (`./mvnw`)
+- Maven wrapper (`backend/mvnw`)
 - JUnit 5
 
 ## Yang Sudah Dibuat di Backend
@@ -70,7 +80,7 @@ Contoh response:
 
 ### 6. Konfigurasi Database
 
-`src/main/resources/application.properties`:
+`backend/src/main/resources/application.properties`:
 - JDBC: `jdbc:postgresql://localhost:5432/postgres`
 - user/password: `postgres` / `postgres`
 - `spring.jpa.hibernate.ddl-auto=update`
@@ -103,24 +113,25 @@ Beberapa kesalahan ketemu saat pertama kali menjalankan aplikasi dan sudah diper
 ## Cara Menjalankan
 
 ```bash
-# 1. Nyalakan database
+# 1. Nyalakan database (dari root repo)
 docker compose up -d
 
 # 2. Jalankan backend
+cd backend
 ./mvnw spring-boot:run
 # API: http://localhost:8080/api/v1/categories
 
 # 3. (opsional) jalankan template frontend
-cd frontend
+cd ../frontend
 npm install
 npm run dev
 # proxy /api → http://localhost:8080 sudah diset di vite.config.ts
 ```
 
-## Struktur Folder Backend
+## Struktur Source Backend
 
 ```
-src/main/java/com/example/Blog/
+backend/src/main/java/com/example/Blog/
 ├── BlogApplication.java
 ├── Controller/        CategoryController.java
 ├── Service/           CategoryService.java
