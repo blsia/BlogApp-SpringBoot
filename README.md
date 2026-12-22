@@ -6,7 +6,9 @@
 
 ```
 BlogApp-SpringBoot/
-├── backend/           # project Spring Boot (pom.xml, src, mvnw, .mvn)
+├── pom.xml            # project Spring Boot (Maven) — di root agar IntelliJ auto-import
+├── src/               # source backend (main + test)
+├── mvnw, mvnw.cmd     # Maven wrapper (+ folder .mvn/)
 ├── frontend/          # template React + Vite (media belajar API)
 ├── docker-compose.yml # PostgreSQL + Adminer
 └── README.md
@@ -24,7 +26,7 @@ Hari ini fokus membangun fondasi backend: setup project Spring Boot, model data 
 - PostgreSQL 19 (lewat Docker Compose, + Adminer)
 - Lombok (entity & boilerplate)
 - MapStruct 1.6.3 (mapping entity → DTO)
-- Maven wrapper (`backend/mvnw`)
+- Maven wrapper (`./mvnw`)
 - JUnit 5
 
 ## Yang Sudah Dibuat di Backend
@@ -80,7 +82,7 @@ Contoh response:
 
 ### 6. Konfigurasi Database
 
-`backend/src/main/resources/application.properties`:
+`src/main/resources/application.properties`:
 - JDBC: `jdbc:postgresql://localhost:5432/postgres`
 - user/password: `postgres` / `postgres`
 - `spring.jpa.hibernate.ddl-auto=update`
@@ -116,13 +118,12 @@ Beberapa kesalahan ketemu saat pertama kali menjalankan aplikasi dan sudah diper
 # 1. Nyalakan database (dari root repo)
 docker compose up -d
 
-# 2. Jalankan backend
-cd backend
+# 2. Jalankan backend (dari root repo, pom.xml sudah di root)
 ./mvnw spring-boot:run
 # API: http://localhost:8080/api/v1/categories
 
 # 3. (opsional) jalankan template frontend
-cd ../frontend
+cd frontend
 npm install
 npm run dev
 # proxy /api → http://localhost:8080 sudah diset di vite.config.ts
@@ -131,7 +132,7 @@ npm run dev
 ## Struktur Source Backend
 
 ```
-backend/src/main/java/com/example/Blog/
+src/main/java/com/example/Blog/
 ├── BlogApplication.java
 ├── Controller/        CategoryController.java
 ├── Service/           CategoryService.java
