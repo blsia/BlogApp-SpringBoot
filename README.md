@@ -211,15 +211,45 @@ npm run dev
 ```
 src/main/java/com/example/Blog/
 ├── BlogApplication.java
-├── config/            SecurityConfig.java
-├── Security/          BlogUserDetails.java, BlogUserDetailsService.java
-├── Controller/        CategoryController.java, AuthController.java, ErrorController.java
-├── Service/           CategoryService.java, AuthenticationService.java
-│   └── impl/          CategoryServiceImpl.java, AuthenticationServiceImpl.java
-├── Domain/
-│   ├── Entity/        Category, Post, Tag, User
-│   ├── dtos/          CategoryDto, CreateCategoryRequest, LoginRequest, AuthResponse, ApiErrorResponse
-│   └── PostStatus.java
-├── mappers/           CategoryMapper.java
-└── repositories/      Category, Post, Tag, UserRepository
+│
+├── common/                          # shared kernel lintas modul
+│   ├── dto/                         ApiErrorResponse.java
+│   └── exception/                   ErrorController.java
+│
+├── security/                        # modul keamanan & autentikasi
+│   ├── config/                      SecurityConfig.java, JwtAuthenticationFilter.java
+│   ├── controller/                  AuthController.java
+│   ├── domain/
+│   │   ├── dto/                     LoginRequest.java, AuthResponse.java
+│   │   └── entity/                  User.java
+│   ├── repository/                  UserRepository.java
+│   ├── service/                     AuthenticationService.java
+│   │   └── impl/                    AuthenticationServiceImpl.java
+│   └── userdetails/                 BlogUserDetails.java, BlogUserDetailsService.java
+│
+├── category/                        # modul manajemen kategori
+│   ├── controller/                  CategoryController.java
+│   ├── domain/
+│   │   ├── dto/                     CategoryDto.java, CreateCategoryRequest.java
+│   │   └── entity/                  Category.java
+│   ├── mapper/                      CategoryMapper.java
+│   ├── repository/                  CategoryRepository.java
+│   └── service/                     CategoryService.java
+│       └── impl/                    CategoryServiceImpl.java
+│
+├── post/                            # modul manajemen post/artikel
+│   ├── domain/
+│   │   ├── entity/                  Post.java
+│   │   └── enums/                   PostStatus.java
+│   └── repository/                  PostRepository.java
+│
+└── tag/                             # modul manajemen tag
+    ├── controller/                  TagController.java
+    ├── domain/
+    │   ├── dto/                     TagResponse.java
+    │   └── entity/                  Tag.java
+    ├── mapper/                      TagMapper.java
+    ├── repository/                  TagRepository.java
+    └── service/                     TagService.java
+        └── impl/                    TagServiceImpl.java
 ```
