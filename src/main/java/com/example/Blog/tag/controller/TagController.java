@@ -1,8 +1,8 @@
 package com.example.Blog.tag.controller;
 
 import com.example.Blog.tag.domain.dto.CreateTagsRequest;
+import com.example.Blog.tag.domain.dto.TagDto;
 import com.example.Blog.tag.domain.entity.Tag;
-import com.example.Blog.tag.domain.dto.TagResponse;
 import com.example.Blog.tag.service.TagService;
 import com.example.Blog.tag.mapper.TagMapper;
 import jakarta.validation.Valid;
@@ -23,18 +23,18 @@ public class TagController {
     private final TagMapper tagMapper;
 
     @GetMapping
-    public ResponseEntity<List<TagResponse>> getAllTags() {
+    public ResponseEntity<List<TagDto>> getAllTags() {
         List<Tag> tags = tagService.getTags();
-        List<TagResponse> tagResponses = tags.stream().map(tagMapper::toTagResponse).toList();
-        return ResponseEntity.ok(tagResponses);
+        List<TagDto> tagRespons = tags.stream().map(tagMapper::toTagResponse).toList();
+        return ResponseEntity.ok(tagRespons);
     }
 
     @PostMapping
-    public ResponseEntity<List<TagResponse>> createTags(@Valid @RequestBody CreateTagsRequest createTagsRequest) {
+    public ResponseEntity<List<TagDto>> createTags(@Valid @RequestBody CreateTagsRequest createTagsRequest) {
         List<Tag> savedTags = tagService.createTags(createTagsRequest.getNames());
-        List<TagResponse> createdTagResponse = savedTags.stream().map(tagMapper::toTagResponse).toList();
+        List<TagDto> createdTagDto = savedTags.stream().map(tagMapper::toTagResponse).toList();
         return new ResponseEntity<>(
-                createdTagResponse,
+                createdTagDto,
                 HttpStatus.CREATED
         );
     }

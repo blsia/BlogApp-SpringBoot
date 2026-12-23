@@ -3,6 +3,7 @@ package com.example.Blog.category.service.impl;
 import com.example.Blog.category.domain.entity.Category;
 import com.example.Blog.category.service.CategoryService;
 import com.example.Blog.category.repository.CategoryRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,10 +25,10 @@ class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional
     public Category createCategory(Category category) {
-       if (categoryRepository.existsByNameIgnoreCase(category.getName())) {
-            throw new IllegalArgumentException("Category already exists with name: "+ category.getName());
+        if (categoryRepository.existsByNameIgnoreCase(category.getName())) {
+            throw new IllegalArgumentException("Category already exists with name: " + category.getName());
         }
-       return categoryRepository.save(category);
+        return categoryRepository.save(category);
     }
 
     @Override
@@ -39,5 +40,11 @@ class CategoryServiceImpl implements CategoryService {
             throw new IllegalStateException("Category has post associated with it");
         }
         categoryRepository.delete(category);
+    }
+
+    @Override
+    public Category getCategoryById(UUID id) {
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Category not found by id: " + id));
     }
 }

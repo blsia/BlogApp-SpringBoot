@@ -3,6 +3,7 @@ package com.example.Blog.tag.service.impl;
 import com.example.Blog.tag.domain.entity.Tag;
 import com.example.Blog.tag.service.TagService;
 import com.example.Blog.tag.repository.TagRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -56,6 +57,17 @@ class TagServiceImpl implements TagService {
              }
              tagRepository.deleteById(id);
         });
+    }
+
+    @Override
+    public Tag getTagById(UUID id) {
+        return tagRepository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("Tag not found with id: " + id));
+    }
+
+    @Override
+    public List<Tag> getTagByIds(Set<UUID> ids) {
+        return tagRepository.findAllById(ids);
     }
 
 }

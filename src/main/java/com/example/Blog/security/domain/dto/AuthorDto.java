@@ -1,4 +1,4 @@
-package com.example.Blog.tag.domain.dto;
+package com.example.Blog.security.domain.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,11 +8,12 @@ import lombok.NoArgsConstructor;
 import java.util.UUID;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
-public class TagResponse {
+public class AuthorDto {
+
     private UUID id;
     private String name;
-    private Integer postCount;
+
 }
