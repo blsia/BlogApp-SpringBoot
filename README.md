@@ -119,10 +119,28 @@ src/main/java/com/example/Blog/
 
 ## Cara Menjalankan & Test
 
+### Docker (semua service)
+
 ```bash
-docker compose up -d          # PostgreSQL :5432, Adminer :8888
-./mvnw spring-boot:run        # API http://localhost:8080/api/v1
-./mvnw clean verify           # BUILD SUCCESS (contextLoads + ModuleBoundaryTest)
+docker compose up -d --build   # build app + PostgreSQL :5432, Adminer :8888, API :8080
+docker compose logs -f app     # lihat log aplikasi
+docker compose down            # matikan stack
+```
+
+`Dockerfile` memakai multi-stage: build dengan `maven:3.10.2-eclipse-temurin-21` (`mvn -B -ntp -DskipTests clean package`), runtime dengan `eclipse-temurin:21-jre` berjalan sebagai user non-root pada port `8080`. Service `app` di `docker-compose.yml` meng-override koneksi DB ke `jdbc:postgresql://db:5432/postgres` dan `JWT_SECRET` (bisa diisi lewat environment variable `JWT_SECRET`). API: `http://localhost:8080/api/v1`, Adminer: `http://localhost:8888`.
+
+Build image saja tanpa compose:
+
+```bash
+docker build -t blog-application:latest .
+```
+
+### Lokal (app di host, DB di Docker)
+
+```bash
+docker compose up -d db adminer  # PostgreSQL :5432, Adminer :8888
+./mvnw spring-boot:run           # API http://localhost:8080/api/v1
+./mvnw clean verify              # BUILD SUCCESS (contextLoads + ModuleBoundaryTest)
 ```
 
 Konfigurasi ada di `src/main/resources/application.properties` (`postgres`/`postgres`, `jdbc:postgresql://localhost:5432/postgres`); test memakai H2 in-memory. Frontend opsional: `cd frontend && npm install && npm run dev`.
